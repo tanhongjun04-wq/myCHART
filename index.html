@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易聊天室</title>
+    <style>
+        /* 基础样式 */
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        
+        /* 聊天窗口容器 */
+        #chat-container { width: 400px; height: 600px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; }
+
+        /* 顶部标题栏 */
+        #header { background: #07c160; color: white; padding: 15px; text-align: center; font-weight: bold; }
+
+        /* 消息展示区 */
+        #messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+        /* 气泡样式 */
+        .msg { max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
+        .sent { align-self: flex-end; background: #95ec69; color: #000; }
+        .received { align-self: flex-start; background: #f1f1f1; color: #000; }
+
+        /* 输入栏 */
+        #input-area { border-top: 1px solid #eee; padding: 15px; display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; outline: none; }
+        button { padding: 10px 20px; background: #07c160; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #06ad56; }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="header">Gemini 聊天</div>
+    <div id="messages">
+        <div class="msg received">你好！这是一个简单的网页聊天界面。</div>
+    </div>
+    <div id="input-area">
+        <input type="text" id="userInput" placeholder="输入消息..." onkeypress="if(event.keyCode==13) sendMessage()">
+        <button onclick="sendMessage()">发送</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const messageContainer = document.getElementById('messages');
+        
+        if (input.value.trim() !== "") {
+            // 创建并添加用户消息
+            const newMsg = document.createElement('div');
+            newMsg.className = 'msg sent';
+            newMsg.textContent = input.value;
+            messageContainer.appendChild(newMsg);
+
+            // 清空输入框并滚动到底部
+            const text = input.value;
+            input.value = "";
+            messageContainer.scrollTop = messageContainer.scrollHeight;
+
+            // 模拟一个简单的自动回复
+            setTimeout(() => {
+                const reply = document.createElement('div');
+                reply.className = 'msg received';
+                reply.textContent = "收到你的消息了: " + text;
+                messageContainer.appendChild(reply);
+                messageContainer.scrollTop = messageContainer.scrollHeight;
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
